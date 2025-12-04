@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:model_3d_web/core/utils/responsive.dart';
+import 'package:model_3d_web/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:model_3d_web/routes/app_router.dart';
 import '../bloc/admin_bloc.dart';
 
@@ -38,8 +39,9 @@ class _AdminDashboardPageState extends State<AdminDashboardPage> {
           ),
           IconButton(
             onPressed: () {
-              
+              context.read<AuthBloc>().add(LogoutRequested());
                context.go(AppRoutes.viewerList);
+
 
             },
             icon: const Icon(Icons.logout),

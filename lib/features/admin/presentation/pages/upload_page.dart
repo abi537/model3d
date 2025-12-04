@@ -3,6 +3,7 @@ import 'dart:html' as html;
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:model_3d_web/core/utils/chunkstream.dart';
 import '../bloc/admin_bloc.dart';
 
 class UploadPage extends StatefulWidget {
@@ -58,7 +59,8 @@ class _UploadPageState extends State<UploadPage> {
 
     if (!_formKey.currentState!.validate()) return;
 
-    final stream = Stream<List<int>>.fromIterable([_fileBytes!]);
+    // final stream = Stream<List<int>>.fromIterable([_fileBytes!]);
+final stream = createChunkedStream(_fileBytes!);
 
     context.read<AdminBloc>().add(
           UploadModelEvent(
