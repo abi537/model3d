@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:model_3d_web/features/auth/domain/entity/admin.dart';
 import 'package:model_3d_web/features/auth/domain/usecase/login_usecase.dart';
 import 'package:model_3d_web/features/auth/domain/usecase/logout_usecase.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 
 part 'auth_event.dart';
@@ -23,7 +24,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     try {
       final admin = await loginUseCase.call(email: event.email, password: event.password);
       emit(AuthAuthenticated(admin));
-    } catch (e) {
+    }on AuthException catch (e) {
+    emit(AuthFailure(e.message)); 
+  } catch (e) {
       emit(AuthFailure(e.toString()));
     }
   }

@@ -34,18 +34,18 @@ class AdminRemoteDataSourceImpl implements AdminRemoteDataSource {
     required Stream<List<int>> fileStream,
     required void Function(double) onProgress,
   }) async {
-    // --- Step 0: Ensure admin is signed in ---
+    //   Ensure admin is signed in 
     final user = client.auth.currentUser;
     if (user == null) {
       throw Exception(
           'Admin is not signed in. Please sign in before uploading.');
     }
 
-    // --- Step 1: Generate unique ID and storage path ---
+    // Generate unique ID and storage path 
     final id = _uuid.v4();
     final storagePath = '$id/${filePath.split('/').last}';
 
-    // --- Step 2: Collect bytes from stream with progress ---
+    //  Collect bytes from stream with progress 
     final bytes = <int>[];
     int received = 0;
     await for (final chunk in fileStream) {
@@ -65,7 +65,7 @@ class AdminRemoteDataSourceImpl implements AdminRemoteDataSource {
         );
 
   
-    // --- Step 4: Generate public URL or signed URL ---
+    //  Generate public URL or signed URL 
     String publicUrl;
 
     // If bucket is public
@@ -79,7 +79,7 @@ class AdminRemoteDataSourceImpl implements AdminRemoteDataSource {
           .createSignedUrl(storagePath, 3600);
     }
 
-    // --- Step 5: Insert metadata with RLS-compliant user ---
+    //  Insert metadata with RLS-compliant user
     try {
       final inserted = await client.from('model_metadata').insert({
         'id': id,

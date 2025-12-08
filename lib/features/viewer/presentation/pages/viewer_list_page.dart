@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:model_3d_web/core/utils/responsive.dart';
@@ -7,7 +6,6 @@ import '../bloc/viewer_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class ViewerListPage extends StatefulWidget {
-  
   const ViewerListPage({super.key});
 
   @override
@@ -15,14 +13,6 @@ class ViewerListPage extends StatefulWidget {
 }
 
 class _ViewerListPageState extends State<ViewerListPage> {
-  @override
-  void initState() {
-    super.initState();
-    Future.microtask(() {
-      context.read<ViewerBloc>().add(LoadModelsEvent());
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final isMobile = Responsive.isMobile(context);
@@ -35,7 +25,7 @@ class _ViewerListPageState extends State<ViewerListPage> {
             tooltip: 'Admin Login',
             onPressed: () => context.push(AppRoutes.login),
             icon: const Icon(Icons.admin_panel_settings),
-          )
+          ),
         ],
       ),
       body: BlocBuilder<ViewerBloc, ViewerState>(
@@ -46,6 +36,7 @@ class _ViewerListPageState extends State<ViewerListPage> {
 
           if (state is ViewerLoaded) {
             final models = state.models;
+
             if (models.isEmpty) {
               return const Center(child: Text('No models found'));
             }
@@ -73,14 +64,21 @@ class _ViewerListPageState extends State<ViewerListPage> {
                       children: [
                         Expanded(
                           child: Center(
-                            child: Icon(Icons.threed_rotation,
-                                size: isMobile ? 48 : 72),
+                            child: Icon(
+                              Icons.threed_rotation,
+                              size: isMobile ? 48 : 72,
+                            ),
                           ),
                         ),
-                        Text(m.name,
-                            style: const TextStyle(fontWeight: FontWeight.bold)),
-                        Text(m.description ?? '',
-                            maxLines: 2, overflow: TextOverflow.ellipsis),
+                        Text(
+                          m.name,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Text(
+                          m.description ?? '',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ],
                     ),
                   ),

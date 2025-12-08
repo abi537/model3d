@@ -24,7 +24,7 @@ class AdminBloc extends Bloc<AdminEvent, AdminState> {
     on<DeleteModelEvent>(_onDelete);
   }
 
-  // ------------------ Load Models ------------------
+  //  Load Models 
   Future<void> _onLoadInitial(
       LoadAdminInitialEvent event,
       Emitter<AdminState> emit) async 
@@ -38,7 +38,7 @@ class AdminBloc extends Bloc<AdminEvent, AdminState> {
     }
   }
 
-  // ------------------ Upload Model ------------------
+  //  Upload Model 
   Future<void> _onUpload(
       UploadModelEvent event,
       Emitter<AdminState> emit) async 
@@ -56,10 +56,10 @@ class AdminBloc extends Bloc<AdminEvent, AdminState> {
 
       // Upload + progress updates
       final uploadedModel = await uploadUseCase.call(params, (progress) {
-        emit(AdminUploadProgress(progress)); // continuously update UI
+        emit(AdminUploadProgress(progress)); 
       });
 
-      // After upload is done, emit success
+      
       emit(AdminUploadSuccess());
 
       // Then reload list
@@ -71,7 +71,7 @@ class AdminBloc extends Bloc<AdminEvent, AdminState> {
     }
   }
 
-  // ------------------ Delete Model ------------------
+  //  Delete Model 
   Future<void> _onDelete(
       DeleteModelEvent event,
       Emitter<AdminState> emit) async 
